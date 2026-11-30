@@ -20,7 +20,7 @@ dev = [
 # Linux-only build deps, so run this group in WSL or CI, not native Windows:
 #   uv sync --group ha
 ha = [
-    "pytest-homeassistant-custom-component>=0.13.0",
+    "pytest-homeassistant>=2026.11.0",
 ]
 
 [tool.ruff]
@@ -32,6 +32,9 @@ select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
+# Let Home Assistant install its httpx alias before respx is imported.
+addopts = "-p no:respx"
 # `asyncio_mode = auto` is added in CI once the HA harness (which brings
 # pytest-asyncio) is installed via `uv sync --group ha`. The async HA tests are
 # skipped without the harness, so it isn't set here.

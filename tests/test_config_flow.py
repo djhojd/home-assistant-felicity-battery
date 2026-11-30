@@ -5,7 +5,7 @@ from unittest.mock import patch
 import pytest
 
 # HA has Linux-only build deps, so the default (Windows) dev env skips this file.
-pytest.importorskip("pytest_homeassistant_custom_component")
+pytest.importorskip("pytest_homeassistant")
 
 from homeassistant.config_entries import SOURCE_USER  # noqa: E402
 from homeassistant.data_entry_flow import FlowResultType  # noqa: E402
@@ -22,11 +22,6 @@ USER_INPUT = {
     "scan_interval": 300,
 }
 DEVICE = {"deviceSn": "0123456789ABCDEF", "deviceModel": "FLA48300", "alias": "Garage"}
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations):
-    yield
 
 
 async def test_user_flow_creates_entry(hass) -> None:

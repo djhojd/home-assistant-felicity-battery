@@ -16,3 +16,6 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # pytest-homeassistant pins pytest exactly; it moves when the harness does.
+    ignore:
+      - dependency-name: "pytest"

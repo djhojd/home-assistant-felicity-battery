@@ -24,9 +24,12 @@ DEFAULT_SCAN_INTERVAL = 300
 MIN_SCAN_INTERVAL = 60
 
 # --- FSolar cloud API ------------------------------------------------------
-API_BASE_URL = "https://shine-api.felicitysolar.com"
+# shortcut: EU accounts only, add a region option if an International account is needed.
+# The old shine-api host still accepts EU logins but serves stale snapshots.
+API_BASE_URL = "https://shine-api-eu.felicitysolar.com"
 API_HEADERS = {
     "Content-Type": "application/json",
+    "Node": "EU",  # account region; without it login fails with code 1006062
     "source": "IOS",
     "version": "3.2.3",
     "lang": "en_US",

@@ -4,7 +4,7 @@
 # ///
 """Standalone probe for the Felicity Solar (FSolar) cloud API.
 
-Verifies that your account/battery works against shine-api.felicitysolar.com
+Verifies that your account/battery works against shine-api-eu.felicitysolar.com
 BEFORE we commit to building a Home Assistant integration. It logs in the same
 way the FSolar mobile app does (RSA-encrypted password), lists your devices,
 and dumps one live snapshot so we can see exactly which fields your battery
@@ -42,7 +42,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import padding
 from dotenv import load_dotenv
 
-BASE_URL = "https://shine-api.felicitysolar.com"
+BASE_URL = "https://shine-api-eu.felicitysolar.com"
 LOGIN_URL = f"{BASE_URL}/app/base/userlogin"
 DEVICE_LIST_URL = f"{BASE_URL}/app/device/list_device_all_type"
 SNAPSHOT_URL = f"{BASE_URL}/app/device/get_device_snapshot"
@@ -59,6 +59,7 @@ RSA_PUBLIC_KEY = (
 
 HEADERS = {
     "Content-Type": "application/json",
+    "Node": "EU",  # account region; without it login fails with code 1006062
     "source": "IOS",
     "version": "3.2.3",
     "lang": "en_US",

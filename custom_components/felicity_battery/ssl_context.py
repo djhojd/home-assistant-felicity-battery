@@ -1,7 +1,8 @@
 """SSL context for the FSolar API.
 
-The server at ``shine-api.felicitysolar.com`` serves only its leaf certificate,
-omitting the "Xcc Trust OV SSL CA" intermediate. That intermediate is issued by
+The old ``shine-api`` host served only its leaf certificate (``shine-api-eu`` sent
+the full chain when checked in December 2026), omitting the "Xcc Trust OV SSL CA"
+intermediate. That intermediate is issued by
 "Certum Trusted Network CA", which IS in Python's default CA bundle. We bundle
 the missing intermediate so verification succeeds on hosts (e.g. a Linux HA
 instance) whose trust store doesn't already have it — without trusting any new
